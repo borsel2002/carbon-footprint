@@ -75,7 +75,7 @@ class CarbonFootprintDatabase:
             'flour': 1.1, 'crackers': 2.0,
             
             # Pantry Items
-            'olive_oil': 5.4, 'vegetable_oil': 3.2, 'coconut_oil': 6.4,
+            'oil': 3.5, 'olive_oil': 5.4, 'vegetable_oil': 3.2, 'coconut_oil': 6.4,
             'sugar': 1.8, 'brown_sugar': 1.8, 'honey': 2.9, 'salt': 0.9,
             'black_pepper': 7.0, 'garlic': 0.3, 'ginger': 2.8,
             
@@ -87,7 +87,7 @@ class CarbonFootprintDatabase:
             
             # Beverages
             'coffee': 16.9, 'coffee_beans': 16.9, 'ground_coffee': 16.9,
-            'tea': 5.8, 'green_tea': 5.8, 'orange_juice': 0.7,
+            'tea': 5.8, 'green_tea': 5.8, 'juice': 0.7, 'orange_juice': 0.7,
             'apple_juice': 0.8, 'soda': 0.7, 'beer': 1.3, 'wine': 2.4,
             
             # Processed Foods
@@ -170,10 +170,12 @@ class CarbonFootprintDatabase:
     def _clean_item_name(self, name: str) -> str:
         """Clean item name for better matching"""
         clean = name.lower().strip()
-        clean = re.sub(r'[^\w\s]', '_', clean)  # Replace punctuation with underscore
-        clean = re.sub(r'\s+', '_', clean)  # Replace spaces with underscore
-        clean = re.sub(r'_+', '_', clean)  # Multiple underscores to single
-        clean = clean.strip('_')
+        # Preserve certain special characters like % for percentages
+        clean = re.sub(r'[^\w\s%]', '_', clean)  # Replace punctuation with underscore, keep %
+        # Replace multiple spaces with multiple underscores (preserve count)
+        clean = re.sub(r'(\s+)', lambda m: '_' * len(m.group(1)), clean)
+        # Don't collapse multiple underscores - keep them as is
+        # Don't strip underscores from the end
         return clean
     
     def get_category(self, item_name: str) -> Optional[str]:
@@ -287,12 +289,12 @@ class ReceiptProcessor:
         
         # Parse items and prices
         item_patterns = [
-            # Item name followed by price
-            r'^([A-Za-z][A-Za-z0-9\s\-\/]+)\s+(\d+[.,]\d{2})$',
-            # Item with quantity and price
-            r'^([A-Za-z][A-Za-z0-9\s\-\/]+)\s+(\d+)\s*@\s*\d+[.,]\d{2}\s+(\d+[.,]\d{2})$',
-            # More flexible pattern
-            r'([A-Za-z][A-Za-z0-9\s\-\/]{2,30})\s+(\d+[.,]\d{2})(?:\s*$|\s+[A-Z])',
+            # Item name followed by price (2 groups)
+            (r'^([A-Za-z][A-Za-z0-9\s\-\/]+)\s+(\d+[.,]\d{2})$', 2),
+            # Item with quantity and price (3 groups)
+            (r'^([A-Za-z][A-Za-z0-9\s\-\/]+)\s+(\d+)\s*@\s*\d+[.,]\d{2}\s+(\d+[.,]\d{2})$', 3),
+            # More flexible pattern (2 groups)
+            (r'([A-Za-z][A-Za-z0-9\s\-\/]{2,30})\s+(\d+[.,]\d{2})(?:\s*$|\s+[A-Z])', 2),
         ]
         
         total_patterns = [
@@ -309,19 +311,25 @@ class ReceiptProcessor:
                 continue
             
             # Check for total
+            total_found = False
             for pattern in total_patterns:
                 match = re.search(pattern, line, re.IGNORECASE)
                 if match:
                     total_str = match.group(1).replace(',', '.')
                     total_amount = float(total_str)
-                    continue
+                    total_found = True
+                    break
+            
+            if total_found:
+                continue
             
             # Parse items
-            for pattern in item_patterns:
+            for pattern, group_count in item_patterns:
                 match = re.search(pattern, line)
                 if match:
                     item_name = match.group(1).strip()
-                    price_str = match.group(-1).replace(',', '.')  # Last group is price
+                    # Get price from the last group
+                    price_str = match.group(group_count).replace(',', '.')
                     
                     try:
                         price = float(price_str)
@@ -357,9 +365,10 @@ class ReceiptProcessor:
         """Clean receipt item names"""
         # Remove common receipt prefixes/suffixes
         clean = name.strip()
-        clean = re.sub(r'^\d+\s*', '', clean)  # Remove leading numbers
+        # Remove leading numbers only if not followed by @ (quantity notation)
+        clean = re.sub(r'^\d+\s+(?!@)', '', clean)  # Remove leading numbers not followed by @
         clean = re.sub(r'\s+', ' ', clean)  # Multiple spaces to single
-        clean = re.sub(r'[*#@]+', '', clean)  # Remove special chars
+        clean = re.sub(r'[*#]+', '', clean)  # Remove some special chars but keep @
         clean = clean.strip()
         return clean
     
@@ -375,6 +384,9 @@ class ReceiptProcessor:
             footprint = self.carbon_db.get_carbon_footprint(item.name)
             if footprint:
                 item.carbon_footprint = footprint
+                # Assign category if not already set
+                if item.category is None:
+                    item.category = self.carbon_db.get_category(item.name)
                 found_count += 1
                 
                 # Estimate weight from price (rough approximation)
