@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt Carbon Analyzer - EU Compliant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #2E8B57 0%, #228B22 100%);
+            color: white;
+            padding: 4rem 0;
+        }
+        .feature-card {
+            transition: transform 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .eu-badge {
+            background: #003399;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .carbon-impact {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .impact-low { color: #28a745; }
+        .impact-moderate { color: #ffc107; }
+        .impact-high { color: #fd7e14; }
+        .impact-very-high { color: #dc3545; }
+        .upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+        .upload-area:hover {
+            border-color: #2E8B57;
+        }
+        .upload-area.dragover {
+            border-color: #2E8B57;
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-leaf me-2"></i>Receipt Carbon Analyzer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analyzer">Analyzer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/privacy">Privacy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/eu-compliance">EU Compliance</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">
+                        Analyze Your Shopping's Carbon Footprint
+                    </h1>
+                    <p class="lead mb-4">
+                        EU-compliant tool that analyzes shopping receipts to calculate environmental impact. 
+                        Make informed, sustainable purchasing decisions aligned with the European Green Deal.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="eu-badge">
+                            <i class="fas fa-shield-alt me-1"></i>GDPR Compliant
+                        </span>
+                        <span class="eu-badge">
+                            <i class="fas fa-leaf me-1"></i>Green Deal Aligned
+                        </span>
+                        <span class="eu-badge">
+                            <i class="fas fa-certificate me-1"></i>PEF Methodology
+                        </span>
+                    </div>
+                    <a href="#analyzer" class="btn btn-light btn-lg">
+                        <i class="fas fa-calculator me-2"></i>Start Analysis
+                    </a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <i class="fas fa-receipt" style="font-size: 8rem; opacity: 0.8;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center mb-5">
+                    <h2 class="display-5 fw-bold">EU-Grade Features</h2>
+                    <p class="lead">Built to meet European Union standards and regulations</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-shield-alt text-primary mb-3" style="font-size: 3rem;"></i>
+                            <h5 class="card-title">GDPR Compliant</h5>
+                            <p class="card-text">Full data privacy protection with local processing and user control over personal data.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-leaf text-success mb-3" style="font-size: 3rem;"></i>
+                            <h5 class="card-title">Green Deal Aligned</h5>
+                            <p class="card-text">Supports EU climate neutrality goals with PEF methodology and carbon footprint analysis.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-brain text-info mb-3" style="font-size: 3rem;"></i>
+                            <h5 class="card-title">AI-Powered OCR</h5>
+                            <p class="card-text">Advanced optical character recognition optimized for various receipt formats.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-database text-warning mb-3" style="font-size: 3rem;"></i>
+                            <h5 class="card-title">Comprehensive Database</h5>
+                            <p class="card-text">200+ grocery items with verified carbon footprint data using EU-approved methodologies.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-line text-danger mb-3" style="font-size: 3rem;"></i>
+                            <h5 class="card-title">Detailed Analysis</h5>
+                            <p class="card-text">Categorized environmental impact assessment with sustainability recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-globe-europe text-primary mb-3" style="font-size: 3rem;"></i>
+                            <h5 class="card-title">Multilingual Support</h5>
+                            <p class="card-text">Ready for all 24 EU official languages with regional preferences.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analyzer Section -->
+    <section id="analyzer" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="text-center mb-5">Analyze Your Receipt</h2>
+                    
+                    <!-- Upload Form -->
+                    <div class="card">
+                        <div class="card-body">
+                            <form id="uploadForm" enctype="multipart/form-data">
+                                <div class="upload-area" id="uploadArea">
+                                    <i class="fas fa-cloud-upload-alt mb-3" style="font-size: 3rem; color: #6c757d;"></i>
+                                    <h5>Upload Receipt Image</h5>
+                                    <p class="text-muted">Drag and drop your receipt image here, or click to browse</p>
+                                    <input type="file" id="fileInput" name="file" accept="image/*,.pdf" class="d-none">
+                                    <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('fileInput').click()">
+                                        Choose File
+                                    </button>
+                                    <div class="mt-2">
+                                        <small class="text-muted">Supported formats: PNG, JPG, JPEG, GIF, BMP, TIFF, PDF (Max 10MB)</small>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-3">
+                                    <button type="submit" class="btn btn-success btn-lg" id="analyzeBtn" disabled>
+                                        <i class="fas fa-calculator me-2"></i>Analyze Receipt
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div id="results" class="mt-5" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Analysis Results</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="receiptInfo"></div>
+                                <div id="carbonImpact"></div>
+                                <div id="itemsList"></div>
+                                <div id="recommendations"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading Spinner -->
+                    <div id="loading" class="text-center mt-5" style="display: none;">
+                        <div class="spinner-border text-success" role="status">
+                            <span class="visually-hidden">Analyzing...</span>
+                        </div>
+                        <p class="mt-2">Analyzing your receipt...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Receipt Carbon Analyzer</h5>
+                    <p class="mb-0">EU-compliant environmental impact assessment tool for sustainable shopping.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        <i class="fas fa-leaf me-1"></i>
+                        Made with 🌱 for a sustainable Europe
+                    </p>
+                    <small class="text-muted">© 2024 Environmental Technology Solutions</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const uploadForm = document.getElementById('uploadForm');
+        const results = document.getElementById('results');
+        const loading = document.getElementById('loading');
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                updateFileDisplay();
+            }
+        });
+
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', updateFileDisplay);
+
+        function updateFileDisplay() {
+            const file = fileInput.files[0];
+            if (file) {
+                uploadArea.innerHTML = `
+                    <i class="fas fa-file-image mb-3" style="font-size: 3rem; color: #28a745;"></i>
+                    <h5>${file.name}</h5>
+                    <p class="text-muted">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                    <button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('fileInput').value=''; updateFileDisplay();">
+                        Change File
+                    </button>
+                `;
+                analyzeBtn.disabled = false;
+            }
+        }
+
+        // Form submission
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            loading.style.display = 'block';
+            results.style.display = 'none';
+            analyzeBtn.disabled = true;
+
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    displayResults(data.receipt);
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                loading.style.display = 'none';
+                analyzeBtn.disabled = false;
+            }
+        });
+
+        function displayResults(receipt) {
+            // Display receipt info
+            document.getElementById('receiptInfo').innerHTML = `
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Store:</strong> ${receipt.store_name || 'Unknown'}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Date:</strong> ${receipt.date || 'Unknown'}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Total Spent:</strong> €${receipt.total_amount.toFixed(2)}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Carbon Footprint:</strong> ${receipt.total_carbon_footprint.toFixed(2)} kg CO₂
+                    </div>
+                </div>
+            `;
+
+            // Display carbon impact
+            const impactClass = getImpactClass(receipt.impact_rating);
+            document.getElementById('carbonImpact').innerHTML = `
+                <div class="text-center mb-4">
+                    <h4 class="carbon-impact ${impactClass}">${receipt.impact_rating}</h4>
+                </div>
+            `;
+
+            // Display items
+            let itemsHtml = '<h6>Items Analysis:</h6><div class="table-responsive"><table class="table table-sm">';
+            itemsHtml += '<thead><tr><th>Item</th><th>Price</th><th>Carbon Footprint</th><th>Category</th></tr></thead><tbody>';
+            
+            receipt.items.forEach(item => {
+                const footprint = item.carbon_footprint ? `${item.carbon_footprint.toFixed(2)} kg CO₂/kg` : 'Unknown';
+                itemsHtml += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>€${item.price.toFixed(2)}</td>
+                        <td>${footprint}</td>
+                        <td><span class="badge bg-secondary">${item.category || 'Other'}</span></td>
+                    </tr>
+                `;
+            });
+            
+            itemsHtml += '</tbody></table></div>';
+            document.getElementById('itemsList').innerHTML = itemsHtml;
+
+            // Display recommendations
+            document.getElementById('recommendations').innerHTML = `
+                <h6>Sustainability Recommendations:</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-lightbulb text-warning me-2"></i>Choose local and seasonal produce</li>
+                    <li><i class="fas fa-lightbulb text-warning me-2"></i>Reduce meat consumption for lower carbon footprint</li>
+                    <li><i class="fas fa-lightbulb text-warning me-2"></i>Select items with minimal packaging</li>
+                    <li><i class="fas fa-lightbulb text-warning me-2"></i>Plan meals to reduce food waste</li>
+                </ul>
+            `;
+
+            results.style.display = 'block';
+        }
+
+        function getImpactClass(rating) {
+            if (rating.includes('LOW')) return 'impact-low';
+            if (rating.includes('MODERATE')) return 'impact-moderate';
+            if (rating.includes('HIGH')) return 'impact-high';
+            if (rating.includes('VERY HIGH')) return 'impact-very-high';
+            return '';
+        }
+    </script>
+</body>
+</html>

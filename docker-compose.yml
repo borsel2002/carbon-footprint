@@ -1,0 +1,76 @@
+# Receipt Carbon Analyzer - Docker Compose Configuration
+# EU-Compliant Environmental Impact Assessment Tool
+
+version: '3.8'
+
+services:
+  receipt-analyzer:
+    build: .
+    container_name: receipt-carbon-analyzer
+    ports:
+      - "5000:5000"  # Web interface port
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./examples:/app/examples
+      - ./config:/app/config
+    environment:
+      - PYTHONPATH=/app
+      - TESSERACT_PATH=/usr/bin/tesseract
+      - LOG_LEVEL=INFO
+      - GDPR_MODE=true
+      - LOCAL_PROCESSING_ONLY=true
+      - AUDIT_LOGGING=true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import receipt_carbon_analyzer; print('OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "eu.gdpr.compliant=true"
+      - "eu.green.deal.aligned=true"
+      - "eu.pef.methodology=true"
+      - "com.envtech-solutions.service=receipt-analyzer"
+      - "com.envtech-solutions.version=1.0.0"
+
+  # Optional: Redis for caching (if needed in future)
+  redis:
+    image: redis:7-alpine
+    container_name: receipt-analyzer-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    profiles:
+      - cache
+
+  # Optional: PostgreSQL for data storage (if needed in future)
+  postgres:
+    image: postgres:15-alpine
+    container_name: receipt-analyzer-postgres
+    environment:
+      - POSTGRES_DB=receipt_analyzer
+      - POSTGRES_USER=analyzer
+      - POSTGRES_PASSWORD=secure_password_change_me
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    profiles:
+      - database
+
+volumes:
+  redis_data:
+    driver: local
+  postgres_data:
+    driver: local
+
+networks:
+  default:
+    name: receipt-analyzer-network
+    driver: bridge

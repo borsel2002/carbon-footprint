@@ -1,0 +1,193 @@
+# Receipt Carbon Analyzer - Configuration Settings
+# EU-Compliant Environmental Impact Assessment Tool
+
+application:
+  name: "Receipt Carbon Analyzer"
+  version: "1.0.0"
+  description: "EU-Compliant Receipt Carbon Footprint Analysis Tool"
+  author: "Environmental Technology Solutions"
+  license: "MIT"
+  debug: false
+  log_level: "INFO"
+
+# OCR Configuration
+ocr:
+  tesseract:
+    path: "/usr/bin/tesseract"  # Auto-detect if empty
+    config: "--oem 3 --psm 6"
+    languages: ["eng"]
+    whitelist: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz .,/$%-"
+  
+  preprocessing:
+    enable: true
+    contrast_enhancement: 1.5
+    noise_reduction: true
+    threshold_method: "OTSU"
+    clahe_clip_limit: 3.0
+    clahe_tile_size: [8, 8]
+
+# Carbon Footprint Database
+carbon_database:
+  source: "EU_PEF_Methodology"
+  update_frequency_days: 7
+  enable_auto_updates: true
+  fallback_to_local: true
+  data_validation: true
+  
+  # EU PEF (Product Environmental Footprint) categories
+  categories:
+    - name: "produce"
+      description: "Fresh fruits and vegetables"
+      default_footprint: 1.5  # kg CO2/kg
+    - name: "meat"
+      description: "Meat and poultry products"
+      default_footprint: 15.0
+    - name: "dairy"
+      description: "Dairy products and eggs"
+      default_footprint: 8.0
+    - name: "pantry"
+      description: "Grains, oils, and pantry items"
+      default_footprint: 2.5
+    - name: "beverages"
+      description: "Drinks and liquid products"
+      default_footprint: 3.0
+    - name: "processed"
+      description: "Processed and packaged foods"
+      default_footprint: 4.0
+
+# Data Privacy & GDPR Compliance
+privacy:
+  gdpr_compliance: true
+  data_retention_days: 30
+  local_processing_only: true
+  enable_anonymization: true
+  audit_logging: true
+  consent_required: true
+  
+  # Data encryption
+  encryption:
+    enabled: true
+    algorithm: "AES-256-GCM"
+    key_derivation: "PBKDF2"
+    iterations: 100000
+
+# Output Configuration
+output:
+  default_format: "json"
+  formats:
+    - "json"
+    - "csv"
+    - "pdf"
+    - "html"
+  
+  # Report templates
+  templates:
+    basic: "templates/basic_report.html"
+    detailed: "templates/detailed_report.html"
+    eu_compliance: "templates/eu_compliance_report.html"
+  
+  # File naming
+  naming_pattern: "{store_name}_{date}_{timestamp}"
+  include_metadata: true
+
+# Performance Settings
+performance:
+  max_image_size_mb: 10
+  parallel_processing: true
+  max_workers: 4
+  memory_limit_mb: 512
+  cache_size_mb: 100
+  
+  # Processing timeouts
+  ocr_timeout_seconds: 30
+  analysis_timeout_seconds: 60
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/analyzer.log"
+  max_size_mb: 10
+  backup_count: 5
+  enable_console: true
+  
+  # EU compliance logging
+  audit_log: "logs/audit.log"
+  privacy_log: "logs/privacy.log"
+
+# Web Interface (Optional)
+web:
+  enabled: false
+  host: "127.0.0.1"
+  port: 5000
+  debug: false
+  ssl_enabled: false
+  cors_enabled: true
+  
+  # Security headers
+  security_headers:
+    X-Content-Type-Options: "nosniff"
+    X-Frame-Options: "DENY"
+    X-XSS-Protection: "1; mode=block"
+
+# EU Compliance Settings
+eu_compliance:
+  green_deal_alignment: true
+  pef_methodology: true
+  iso_14067_compliant: true
+  ce_marking_ready: true
+  
+  # Language support
+  supported_languages:
+    - "en"  # English
+    - "de"  # German
+    - "fr"  # French
+    - "es"  # Spanish
+    - "it"  # Italian
+    - "pl"  # Polish
+    - "nl"  # Dutch
+  
+  # Regional settings
+  default_currency: "EUR"
+  date_format: "DD/MM/YYYY"
+  number_format: "European"
+
+# Validation Rules
+validation:
+  min_receipt_items: 1
+  max_receipt_items: 100
+  min_item_name_length: 2
+  max_item_name_length: 100
+  min_price: 0.01
+  max_price: 1000.0
+  
+  # Receipt validation
+  receipt:
+    min_text_length: 50
+    max_text_length: 10000
+    required_fields: ["items", "total_amount"]
+    optional_fields: ["store_name", "date"]
+
+# Error Handling
+error_handling:
+  max_retries: 3
+  retry_delay_seconds: 1
+  fallback_processing: true
+  user_friendly_errors: true
+  
+  # Error reporting
+  enable_error_reporting: false
+  error_reporting_url: ""
+  include_system_info: false
+
+# Development Settings
+development:
+  enable_debug_mode: false
+  verbose_logging: false
+  save_intermediate_files: false
+  test_mode: false
+  
+  # Testing
+  mock_ocr: false
+  mock_carbon_data: false
+  sample_data_path: "examples/sample_receipts/"
